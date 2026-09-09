@@ -1,0 +1,65 @@
+# orthoadvance-api-schemas
+
+Les modèles de l'**API partenaires d'OrthoADVANCE**, pour les intégrations
+Python.
+
+> ⚠️ **L'API est jeune et va évoluer.** Des champs seront ajoutés, certains
+> renommés. Épinglez une version, lisez le [CHANGELOG](CHANGELOG.md) avant de
+> monter, et profitez-en pour rejouer vos tests d'intégration.
+>
+> C'est précisément l'intérêt de ces modèles : une rupture de contrat vous
+> saute aux yeux au moment où vous montez de version, au lieu de ressortir en
+> `KeyError` un jour de production.
+
+## Installation
+
+```bash
+pip install git+https://gitlab.com/agicia/orthoadvance_api_schemas@0.1.0
+```
+
+Le paquet ne dépend que de `pydantic`.
+
+## Utilisation
+
+```python
+import requests
+from orthoadvance_api_schemas import PartnerPatientsList
+
+BASE = "https://<votre-cabinet>-app.orthoadvance.com/api/v1"
+CLE = "oa_..."   # remise par le cabinet, affichée une seule fois
+
+reponse = requests.get(
+    f"{BASE}/users/search/small",
+    params={"q": "Sara"},
+    headers={"Authorization": f"Bearer {CLE}"},
+    timeout=10)
+reponse.raise_for_status()
+
+resultat = PartnerPatientsList.model_validate(reponse.json())
+for patient in resultat.results:
+    print(patient.name, patient.firstname, patient.lastname, patient.birthday)
+```
+
+## Ce que couvrent les modèles
+
+| Modèle | Appel |
+|---|---|
+| `PartnerPatientsList`, `PartnerPatient` | `GET /users/search/small` |
+| `PartnerPatient` | `GET /users/{name}/view` |
+| `PatientLookupResponse`, `PatientLookupItem` | `GET /voip/incoming-call/json` |
+| `PartnerDocumentAdded` | `POST /users/{name}/communications/document/upload` |
+
+La documentation complète des appels, avec chaque paramètre, est publiée par
+votre instance : `https://<votre-cabinet>-app.orthoadvance.com/api/v1/docs`.
+
+## Authentification
+
+Chaque appel porte la clé dans l'en-tête `Authorization` :
+
+```
+Authorization: Bearer oa_...
+```
+
+La clé n'ouvre que les domaines que le cabinet a cochés, et peut être
+restreinte à vos adresses IP. Elle est révocable à tout moment depuis le
+logiciel.

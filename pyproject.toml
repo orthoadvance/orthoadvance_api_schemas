@@ -1,0 +1,22 @@
+[project]
+name = "orthoadvance-api-schemas"
+version = "0.1.0"
+description = "Les modèles de l'API partenaires d'OrthoADVANCE"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Agicia", email = "contact@agicia.com"}]
+# Pydantic et rien d'autre : ce paquet est installé chez des prestataires, qui
+# n'ont accès à aucun de nos dépôts. Toute dépendance maison le rendrait
+# ininstallable là où il sert.
+dependencies = ["pydantic>=2.0"]
+
+[project.urls]
+Homepage = "https://gitlab.com/agicia/orthoadvance_api_schemas"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["orthoadvance_api_schemas*"]
