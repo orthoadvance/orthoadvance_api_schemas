@@ -12,7 +12,7 @@ authors = [{name = "Agicia", email = "contact@agicia.com"}]
 dependencies = ["pydantic>=2.0"]
 
 [project.urls]
-Homepage = "https://gitlab.com/agicia/orthoadvance_api_schemas"
+Homepage = "https://github.com/orthoadvance/orthoadvance_api_schemas"
 
 [build-system]
 requires = ["setuptools>=61"]

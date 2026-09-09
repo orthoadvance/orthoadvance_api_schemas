@@ -14,7 +14,7 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://gitlab.com/agicia/orthoadvance_api_schemas@0.1.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.1.0
 ```
 
 Le paquet ne dépend que de `pydantic`.
@@ -39,6 +39,11 @@ resultat = PartnerPatientsList.model_validate(reponse.json())
 for patient in resultat.results:
     print(patient.name, patient.firstname, patient.lastname, patient.birthday)
 ```
+
+## Exemples
+
+Trois scripts complets dans [`examples/`](examples/) : recherche d'un patient,
+identification d'un appelant, dépôt d'un document.
 
 ## Ce que couvrent les modèles
 
