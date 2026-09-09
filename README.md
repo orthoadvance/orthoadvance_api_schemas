@@ -14,7 +14,7 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.1.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.2.0
 ```
 
 Le paquet ne dépend que de `pydantic`.
@@ -52,7 +52,41 @@ identification d'un appelant, dépôt d'un document.
 | `PartnerPatientsList`, `PartnerPatient` | `GET /users/search/small` |
 | `PartnerPatient` | `GET /users/{name}/view` |
 | `PatientLookupResponse`, `PatientLookupItem` | `GET /voip/incoming-call/json` |
-| `PartnerDocumentAdded` | `POST /users/{name}/communications/document/upload` |
+| `PartnerDocumentUpload` (corps), `PartnerDocumentAdded` (réponse) | `POST /users/{name}/communications/document/upload` |
+
+## Déposer un document
+
+Le corps est un JSON, PDF compris (base64) :
+
+```python
+from orthoadvance_api_schemas import PartnerDocumentUpload
+
+envoi = PartnerDocumentUpload.from_file(
+    "facture.pdf",
+    uuid="facture-2026-001",       # VOTRE identifiant : le rejouer ne duplique rien
+    category="Facture",
+    document_dtime=datetime.now().astimezone())
+
+requests.post(f"{BASE}/users/185/communications/document/upload",
+              data=envoi.model_dump_json(),
+              headers={**entetes, "Content-Type": "application/json"})
+```
+
+## Les dates portent leur fuseau
+
+Les modèles refusent un `datetime` sans fuseau, dans les deux sens — c'est la
+règle de la classe de base, elle vaut pour tous les champs.
+
+```python
+from datetime import datetime
+
+datetime.now()               # ✗ pas de fuseau : refusé
+datetime.now().astimezone()  # ✓
+```
+
+Une date sans fuseau est ambiguë, et l'ambiguïté ne se voit pas : elle produit
+une valeur plausible, décalée d'une heure ou deux, que personne ne remarque
+avant longtemps. L'API la refuse pour la même raison.
 
 La documentation complète des appels, avec chaque paramètre, est publiée par
 votre instance : `https://<votre-cabinet>-app.orthoadvance.com/api/v1/docs`.

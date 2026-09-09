@@ -10,10 +10,13 @@ from datetime import date, datetime
 from typing import Optional
 
 # Import from pydantic
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+# Import from here
+from .base import ApiModel
 
 
-class PartnerPatient(BaseModel):
+class PartnerPatient(ApiModel):
     """L'identité d'un patient, telle que la rend /users/search/small."""
 
     name: str = Field(
@@ -27,13 +30,13 @@ class PartnerPatient(BaseModel):
     sex: Optional[str] = Field(default=None, description='male ou female')
 
 
-class PartnerPatientsList(BaseModel):
+class PartnerPatientsList(ApiModel):
 
     results: list[PartnerPatient] = []
     count: int = Field(default=0, description='Nombre de patients rendus')
 
 
-class PatientRdv(BaseModel):
+class PatientRdv(ApiModel):
     """Un rendez-vous à venir.
 
     Des champs, et non une phrase rédigée : de quoi afficher l'heure, trier,
@@ -45,7 +48,7 @@ class PatientRdv(BaseModel):
         default=None, description='Durée approximative, en minutes')
 
 
-class PatientRdvToTake(BaseModel):
+class PatientRdvToTake(ApiModel):
     """Un rendez-vous à prendre : pas de date, seulement une échéance à partir
     de laquelle il doit l'être."""
 
@@ -53,7 +56,7 @@ class PatientRdvToTake(BaseModel):
         default=None, description='À prendre à partir de cette date')
 
 
-class PatientLookupItem(BaseModel):
+class PatientLookupItem(ApiModel):
     """Un patient identifié par son numéro de téléphone, avec ses
     rendez-vous : ce qu'on veut à l'écran quand le téléphone sonne."""
 
@@ -66,6 +69,6 @@ class PatientLookupItem(BaseModel):
     rdvs_a_prendre: list[PatientRdvToTake] = []
 
 
-class PatientLookupResponse(BaseModel):
+class PatientLookupResponse(ApiModel):
 
     patients: list[PatientLookupItem] = []
