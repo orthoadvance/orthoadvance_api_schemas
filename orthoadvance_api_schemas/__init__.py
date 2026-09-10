@@ -23,18 +23,32 @@ from .documents import PartnerDocumentAdded, PartnerDocumentUpload
 from .patients import (
     PartnerPatient, PartnerPatientsList, PatientLookupItem,
     PatientLookupResponse, PatientRdv, PatientRdvToTake)
+from .statistics import (
+    PartnerCaMonth, PartnerCaStatistic, PartnerCaYear, PartnerRawStatistic,
+    PartnerStatistic, PartnerStatisticCell, PartnerStatisticItem,
+    TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
 
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 
 __all__ = [
     'ApiModel',
+    'PartnerCaMonth',
+    'PartnerCaStatistic',
+    'PartnerCaYear',
     'PartnerDocumentAdded',
     'PartnerDocumentUpload',
     'PartnerPatient',
     'PartnerPatientsList',
+    'PartnerRawStatistic',
+    'PartnerStatistic',
+    'PartnerStatisticCell',
+    'PartnerStatisticItem',
     'PatientLookupItem',
     'PatientLookupResponse',
     'PatientRdv',
     'PatientRdvToTake',
+    'TYPE_AUTOMATIC',
+    'TYPE_CA',
+    'TYPE_RAW',
     '__version__',
     ]

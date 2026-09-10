@@ -14,7 +14,7 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.2.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.3.0
 ```
 
 Le paquet ne dépend que de `pydantic`.
@@ -42,8 +42,8 @@ for patient in resultat.results:
 
 ## Exemples
 
-Trois scripts complets dans [`examples/`](examples/) : recherche d'un patient,
-identification d'un appelant, dépôt d'un document.
+Quatre scripts complets dans [`examples/`](examples/) : recherche d'un patient,
+identification d'un appelant, dépôt d'un document, lecture des statistiques.
 
 ## Ce que couvrent les modèles
 
@@ -53,6 +53,10 @@ identification d'un appelant, dépôt d'un document.
 | `PartnerPatient` | `GET /users/{name}/view` |
 | `PatientLookupResponse`, `PatientLookupItem` | `GET /voip/incoming-call/json` |
 | `PartnerDocumentUpload` (corps), `PartnerDocumentAdded` (réponse) | `POST /users/{name}/communications/document/upload` |
+| `PartnerStatisticItem` | `GET /statistics/listing` |
+| `PartnerStatistic` | `GET /statistics/automatic/{name}/view` |
+| `PartnerCaStatistic` | `GET /statistics/ca/{name}/view` |
+| `PartnerRawStatistic` | `GET /statistics/raw/{name}/view` |
 
 ## Déposer un document
 

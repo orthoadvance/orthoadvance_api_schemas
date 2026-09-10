@@ -3,6 +3,23 @@
 Les ruptures de contrat sont signalées par ⚠️ : elles demandent une adaptation
 de votre code.
 
+## 0.3.0
+
+- **Les statistiques du cabinet.** `PartnerStatisticItem` pour la liste,
+  `PartnerStatistic` (tableau critères × périodes), `PartnerCaStatistic`
+  (chiffre d'affaires, en montants numériques) et `PartnerRawStatistic`
+  (rapport markdown). La liste donne un `name` et un `type`, et `type` est le
+  segment de la route qui rend la statistique :
+  `GET /statistics/{type}/{name}/view`, avec `type` valant `automatic`, `ca`
+  ou `raw`.
+- Les trois vues prennent les mêmes paramètres : `d1`, `d2` (bornes incluses)
+  et `scale` (la périodicité, utile à `automatic` seule). Les réponses
+  rendent la fenêtre effectivement calculée, qui pour un tableau est alignée
+  sur les bornes de la périodicité.
+- Une statistique n'est lisible que si le cabinet l'a partagée avec le groupe
+  « API ». Non partagée, elle n'apparaît pas dans la liste et sa vue répond
+  404.
+
 ## 0.2.0
 
 - ⚠️ **Toutes les dates portent leur fuseau.** Les modèles refusent un
