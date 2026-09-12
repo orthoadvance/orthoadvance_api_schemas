@@ -3,6 +3,19 @@
 Les ruptures de contrat sont signalées par ⚠️ : elles demandent une adaptation
 de votre code.
 
+## 0.4.0
+
+- **Le paquet est typé, et le dit.** Il embarque le marqueur `py.typed` de la
+  PEP 561 : mypy et les autres vérificateurs lisent désormais les annotations
+  des modèles au lieu de les ignorer. Sans ce marqueur, tout ce qui venait
+  d'ici arrivait en `Any` chez vous -- l'autocomplétion marchait, la
+  vérification non.
+- ⚠️ **`type` ne vaut plus n'importe quelle chaîne.** Le champ est un
+  `Literal['automatic', 'ca', 'raw']`, exporté sous le nom `StatType` : une
+  valeur hors des trois est refusée à la validation, et un vérificateur de
+  types signale l'erreur avant l'exécution. Si vous transportez ce `type` dans
+  vos propres structures, annotez-les avec `StatType`.
+
 ## 0.3.0
 
 - **Les statistiques du cabinet.** `PartnerStatisticItem` pour la liste,

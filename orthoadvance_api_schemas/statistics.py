@@ -18,6 +18,7 @@ du `type` — c'est-à-dire un contrat qui ne dit rien.
 
 # Import from standard library
 from datetime import date
+from typing import Literal
 
 # Import from pydantic
 from pydantic import Field
@@ -29,9 +30,17 @@ from .base import ApiModel
 # Les valeurs de `type` : ce sont les segments d'URL des trois routes de vue.
 # Lues dans la liste, elles se recopient dans le chemin, sans table de
 # correspondance à tenir.
-TYPE_AUTOMATIC = 'automatic'
-TYPE_CA = 'ca'
-TYPE_RAW = 'raw'
+#
+# Un Literal et non `str` : les trois valeurs sont fermées -- il n'y a que
+# trois routes de vue -- et l'écrire ici les fait vérifier des deux côtés. Une
+# quatrième famille se signalera comme une erreur de typage chez nous, à
+# l'endroit qui la produit, plutôt que comme une URL en 404 chez le
+# prestataire.
+StatType = Literal['automatic', 'ca', 'raw']
+
+TYPE_AUTOMATIC: StatType = 'automatic'
+TYPE_CA: StatType = 'ca'
+TYPE_RAW: StatType = 'raw'
 
 
 class PartnerStatisticItem(ApiModel):
@@ -41,7 +50,7 @@ class PartnerStatisticItem(ApiModel):
         description="Identifiant de la statistique (ex: stat-nb-rdvs). C'est "
                     'cette valeur qui sert dans la route de vue.')
     title: str = Field(description='Libellé affiché dans le logiciel')
-    type: str = Field(
+    type: StatType = Field(
         description="'automatic', 'ca' ou 'raw' — le segment de la route qui "
                     'la rend : /statistics/{type}/{name}/view. Toute '
                     'statistique listée est lisible.')
@@ -68,7 +77,7 @@ class PartnerStatistic(ApiModel):
     name: str
     title: str
     description: str = ''
-    type: str = TYPE_AUTOMATIC
+    type: StatType = TYPE_AUTOMATIC
     d1: date = Field(
         description='Début de la fenêtre réellement calculée. Elle est '
                     'alignée sur les bornes de la périodicité : demander du '
@@ -116,7 +125,7 @@ class PartnerCaStatistic(ApiModel):
     name: str
     title: str
     description: str = ''
-    type: str = TYPE_CA
+    type: StatType = TYPE_CA
     currency: str = Field(
         description="Code ISO 4217 numérique du cabinet ('978' pour l'euro). "
                     "Les montants n'ont pas de sens sans lui, et un "
@@ -139,7 +148,7 @@ class PartnerRawStatistic(ApiModel):
     name: str
     title: str
     description: str = ''
-    type: str = TYPE_RAW
+    type: StatType = TYPE_RAW
     d1: date = Field(description='Début de la période demandée, inclus')
     d2: date = Field(description='Fin de la période demandée, incluse')
     markdown: str = Field(description='Le rapport, en markdown')

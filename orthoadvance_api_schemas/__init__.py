@@ -25,10 +25,10 @@ from .patients import (
     PatientLookupResponse, PatientRdv, PatientRdvToTake)
 from .statistics import (
     PartnerCaMonth, PartnerCaStatistic, PartnerCaYear, PartnerRawStatistic,
-    PartnerStatistic, PartnerStatisticCell, PartnerStatisticItem,
+    PartnerStatistic, PartnerStatisticCell, PartnerStatisticItem, StatType,
     TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
 
-__version__ = '0.3.0'
+__version__ = '0.4.0'
 
 __all__ = [
     'ApiModel',
@@ -47,6 +47,7 @@ __all__ = [
     'PatientLookupResponse',
     'PatientRdv',
     'PatientRdvToTake',
+    'StatType',
     'TYPE_AUTOMATIC',
     'TYPE_CA',
     'TYPE_RAW',

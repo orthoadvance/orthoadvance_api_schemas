@@ -18,9 +18,10 @@ from config import BASE, ENTETES, TIMEOUT
 
 
 def rechercher(recherche: str, limite: int = 20) -> PartnerPatientsList:
+    params: dict[str, str | int] = {'q': recherche, 'limit': limite}
     reponse = requests.get(
         f'{BASE}/users/search/small',
-        params={'q': recherche, 'limit': limite},
+        params=params,
         headers=ENTETES,
         timeout=TIMEOUT)
     reponse.raise_for_status()

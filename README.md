@@ -14,10 +14,14 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.3.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.4.0
 ```
 
 Le paquet ne dépend que de `pydantic`.
+
+Il est typé et porte le marqueur `py.typed` : mypy, pyright ou votre éditeur
+lisent les annotations des modèles et vérifient votre code contre le contrat,
+au lieu de tout voir en `Any`.
 
 ## Utilisation
 
@@ -74,6 +78,21 @@ envoi = PartnerDocumentUpload.from_file(
 requests.post(f"{BASE}/users/185/communications/document/upload",
               data=envoi.model_dump_json(),
               headers={**entetes, "Content-Type": "application/json"})
+```
+
+## Le `type` d'une statistique est fermé
+
+La liste donne un `type` qui est le segment de la route de vue. Il ne vaut que
+`automatic`, `ca` ou `raw` — c'est le type `StatType`, et une autre valeur est
+refusée à la validation :
+
+```python
+from orthoadvance_api_schemas import StatType
+
+modeles: dict[StatType, type] = {"automatic": PartnerStatistic,
+                                 "ca": PartnerCaStatistic,
+                                 "raw": PartnerRawStatistic}
+resultat = modeles[item.type].model_validate(reponse.json())
 ```
 
 ## Les dates portent leur fuseau

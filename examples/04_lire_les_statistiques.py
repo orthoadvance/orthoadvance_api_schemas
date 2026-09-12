@@ -19,10 +19,16 @@ import requests
 # Import from orthoadvance_api_schemas
 from orthoadvance_api_schemas import (
     PartnerCaStatistic, PartnerRawStatistic, PartnerStatistic,
-    PartnerStatisticItem, TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
+    PartnerStatisticItem, StatType, TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
 
 # Import from here
 from config import BASE, ENTETES, TIMEOUT
+
+
+# Les trois familles n'ont pas un modèle commun : ce qu'elles rendent n'a pas
+# la même forme. L'union les réunit le temps du transport, et `isinstance`
+# rend ensuite le modèle précis, avec ses champs.
+Statistique = PartnerStatistic | PartnerCaStatistic | PartnerRawStatistic
 
 
 def lister() -> list[PartnerStatisticItem]:
@@ -33,7 +39,8 @@ def lister() -> list[PartnerStatisticItem]:
             for item in reponse.json()]
 
 
-def lire(item: PartnerStatisticItem, d1: date, d2: date, scale: str = 'month'):
+def lire(item: PartnerStatisticItem, d1: date, d2: date,
+         scale: str = 'month') -> Statistique:
     """Lit une statistique. Le `type` de la liste EST le segment de l'URL."""
     reponse = requests.get(
         f'{BASE}/statistics/{item.type}/{item.name}/view',
@@ -41,13 +48,14 @@ def lire(item: PartnerStatisticItem, d1: date, d2: date, scale: str = 'month'):
         headers=ENTETES,
         timeout=TIMEOUT)
     reponse.raise_for_status()
-    modeles = {TYPE_AUTOMATIC: PartnerStatistic,
-               TYPE_CA: PartnerCaStatistic,
-               TYPE_RAW: PartnerRawStatistic}
+    modeles: dict[StatType, type[Statistique]] = {
+        TYPE_AUTOMATIC: PartnerStatistic,
+        TYPE_CA: PartnerCaStatistic,
+        TYPE_RAW: PartnerRawStatistic}
     return modeles[item.type].model_validate(reponse.json())
 
 
-def afficher(resultat) -> None:
+def afficher(resultat: Statistique) -> None:
     print(f'\n=== {resultat.title} ({resultat.type})')
     if isinstance(resultat, PartnerCaStatistic):
         for annee in resultat.years:
