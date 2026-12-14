@@ -20,29 +20,47 @@ pas, `datetime.now().astimezone()` oui.
 
 from .base import ApiModel
 from .documents import PartnerDocumentAdded, PartnerDocumentUpload
+from .key import PartnerKeyDomain, PartnerKeyStatistic, PartnerKeyView
+from .listings import (
+    PartnerActe, PartnerActesList, PartnerPatientsListing,
+    PartnerPatientsListItem, PartnerRdv, PartnerRdvsList)
 from .patients import (
     PartnerPatient, PartnerPatientsList, PatientLookupItem,
     PatientLookupResponse, PatientRdv, PatientRdvToTake)
+from .praticiens import PartnerPraticien, PartnerPraticiensList
 from .statistics import (
     PartnerCaMonth, PartnerCaStatistic, PartnerCaYear, PartnerRawStatistic,
     PartnerStatistic, PartnerStatisticCell, PartnerStatisticItem, StatType,
     TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
+from .version import PartnerVersion
 
-__version__ = '0.4.0'
+__version__ = '0.5.0'
 
 __all__ = [
     'ApiModel',
+    'PartnerActe',
+    'PartnerActesList',
     'PartnerCaMonth',
     'PartnerCaStatistic',
     'PartnerCaYear',
     'PartnerDocumentAdded',
     'PartnerDocumentUpload',
+    'PartnerKeyDomain',
+    'PartnerKeyStatistic',
+    'PartnerKeyView',
     'PartnerPatient',
     'PartnerPatientsList',
+    'PartnerPatientsListItem',
+    'PartnerPatientsListing',
+    'PartnerPraticien',
+    'PartnerPraticiensList',
     'PartnerRawStatistic',
+    'PartnerRdv',
+    'PartnerRdvsList',
     'PartnerStatistic',
     'PartnerStatisticCell',
     'PartnerStatisticItem',
+    'PartnerVersion',
     'PatientLookupItem',
     'PatientLookupResponse',
     'PatientRdv',

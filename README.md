@@ -4,8 +4,9 @@ Les modèles de l'**API partenaires d'OrthoADVANCE**, pour les intégrations
 Python.
 
 > ⚠️ **L'API est jeune et va évoluer.** Des champs seront ajoutés, certains
-> renommés. Épinglez une version, lisez le [CHANGELOG](CHANGELOG.md) avant de
-> monter, et profitez-en pour rejouer vos tests d'intégration.
+> renommés. Épinglez une version, lisez le
+> [CHANGELOG](orthoadvance_api_schemas/CHANGELOG.md) avant de monter, et
+> profitez-en pour rejouer vos tests d'intégration.
 >
 > C'est précisément l'intérêt de ces modèles : une rupture de contrat vous
 > saute aux yeux au moment où vous montez de version, au lieu de ressortir en
@@ -14,7 +15,7 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.4.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.5.0
 ```
 
 Le paquet ne dépend que de `pydantic`.
@@ -56,6 +57,12 @@ identification d'un appelant, dépôt d'un document, lecture des statistiques.
 | `PartnerPatientsList`, `PartnerPatient` | `GET /users/search/small` |
 | `PartnerPatient` | `GET /users/{name}/view` |
 | `PatientLookupResponse`, `PatientLookupItem` | `GET /voip/incoming-call/json` |
+| `PartnerVersion` | `GET /version` (sans clé) |
+| `PartnerKeyView` | `GET /key/view` |
+| `PartnerPatientsListing` | `GET /patients/listing` |
+| `PartnerRdvsList`, `PartnerRdv` | `GET /rdvs/listing` |
+| `PartnerActesList`, `PartnerActe` | `GET /actes/listing` |
+| `PartnerPraticiensList`, `PartnerPraticien` | `GET /praticiens/listing` |
 | `PartnerDocumentUpload` (corps), `PartnerDocumentAdded` (réponse) | `POST /users/{name}/communications/document/upload` |
 | `PartnerStatisticItem` | `GET /statistics/listing` |
 | `PartnerStatistic` | `GET /statistics/automatic/{name}/view` |
@@ -113,6 +120,7 @@ avant longtemps. L'API la refuse pour la même raison.
 
 La documentation complète des appels, avec chaque paramètre, est publiée par
 votre instance : `https://<votre-cabinet>-app.orthoadvance.com/api/v1/docs`.
+Le CHANGELOG y est aussi : `https://<votre-cabinet>-app.orthoadvance.com/api/v1/changelog`.
 
 ## Authentification
 

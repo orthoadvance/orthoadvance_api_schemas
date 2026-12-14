@@ -28,6 +28,19 @@ class PartnerPatient(ApiModel):
     birthday: Optional[str] = Field(
         default=None, description='Date de naissance (JJ/MM/AAAA)')
     sex: Optional[str] = Field(default=None, description='male ou female')
+    email: Optional[str] = Field(
+        default=None,
+        description="L'email du patient, ou à défaut celui de son hébergeur "
+                    "ou d'un proche (un parent, pour un enfant)")
+    phone: Optional[str] = Field(
+        default=None,
+        description='Le téléphone, tel qu\'affiché dans le logiciel : le '
+                    'portable du patient de préférence, à défaut un autre de '
+                    'ses numéros, ou celui de son hébergeur ou d\'un proche')
+    praticien_name: Optional[str] = Field(
+        default=None,
+        description='Le praticien du patient : son `name` dans '
+                    'GET /praticiens/listing')
 
 
 class PartnerPatientsList(ApiModel):
@@ -46,6 +59,10 @@ class PatientRdv(ApiModel):
     dtime: datetime = Field(description='Date et heure du rendez-vous')
     duration_minutes: Optional[int] = Field(
         default=None, description='Durée approximative, en minutes')
+    praticien_name: Optional[str] = Field(
+        default=None,
+        description='Le praticien du rendez-vous : son `name` dans '
+                    'GET /praticiens/listing')
 
 
 class PatientRdvToTake(ApiModel):
@@ -54,6 +71,10 @@ class PatientRdvToTake(ApiModel):
 
     from_date: Optional[date] = Field(
         default=None, description='À prendre à partir de cette date')
+    praticien_name: Optional[str] = Field(
+        default=None,
+        description='Le praticien imposé, quand il y en a un : son `name` '
+                    'dans GET /praticiens/listing')
 
 
 class PatientLookupItem(ApiModel):

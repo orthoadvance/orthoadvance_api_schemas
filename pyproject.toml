@@ -1,6 +1,6 @@
 [project]
 name = "orthoadvance-api-schemas"
-version = "0.4.0"
+version = "0.5.0"
 description = "Les modèles de l'API partenaires d'OrthoADVANCE"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,11 +21,13 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["orthoadvance_api_schemas*"]
 
+# Le CHANGELOG est livré avec le paquet : l'API le sert telle quelle sur
+# /api/v1/changelog, à côté de sa documentation.
 # Le marqueur de la PEP 561 : sans lui, mypy ignore les annotations d'un
 # paquet installé et rend `Any` tout ce qui en vient -- y compris chez le
 # prestataire, à qui les modèles ne serviraient alors plus à rien.
 [tool.setuptools.package-data]
-orthoadvance_api_schemas = ["py.typed"]
+orthoadvance_api_schemas = ["py.typed", "CHANGELOG.md"]
 
 [tool.mypy]
 python_version = "3.10"

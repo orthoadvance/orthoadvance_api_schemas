@@ -3,6 +3,39 @@
 Les ruptures de contrat sont signalées par ⚠️ : elles demandent une adaptation
 de votre code.
 
+## 0.5.0
+
+- **Le praticien d'un patient et d'un rendez-vous.** `PartnerPatient`,
+  `PatientRdv` et `PatientRdvToTake` gagnent `praticien_name`, l'identifiant
+  du praticien. Il vaut `None` quand il n'y en a pas.
+- **L'email et le téléphone du patient.** `PartnerPatient` gagne `email` et
+  `phone`. Faute de valeur sur le dossier, c'est celle de l'hébergeur ou d'un
+  proche : pour un enfant, souvent celle d'un parent.
+- **Les rendez-vous et les actes d'une période.** `GET /rdvs/listing` rend
+  `PartnerRdvsList`, `GET /actes/listing` rend `PartnerActesList` : des
+  identifiants et des valeurs brutes, sur 7 jours au plus (`d1`, `d2`
+  inclus). Les actes sont ceux de la vue « Facturé Période » du logiciel.
+  Chaque liste a son domaine, `rdvs` et `actes`, que le cabinet ouvre sur la
+  clé.
+- **La base patient, et ses mises à jour.** `GET /patients/listing` rend
+  `PartnerPatientsListing`, une page des patients au dossier ouvert, modifiés
+  dans une fenêtre `[mtime_from, mtime_to]`. Sans `mtime_from`, c'est
+  l'import complet. On pagine avec `after` et en renvoyant le `mtime_to`
+  reçu. La synchronisation suivante part du `mtime_to` de la précédente. Un
+  dossier archivé ou supprimé n'est jamais rendu. Domaine `patients-listing`.
+- **La liste des praticiens.** `GET /praticiens/listing` rend
+  `PartnerPraticiensList` : les praticiens et collaborateurs actifs du
+  cabinet, avec leur `name`, celui que portent les rendez-vous. C'est elle qui
+  traduit un `praticien_name` en nom affichable.
+- **Ce que la clé ouvre.** `GET /key/view` rend `PartnerKeyView` : chaque
+  domaine avec `open`, chaque statistique avec `shared`, et le quota par
+  minute. Toute clé valide y accède, quels que soient ses domaines : c'est
+  l'appel à faire devant un 403 ou un 404 inattendu.
+- **La version du contrat.** `GET /version` rend `PartnerVersion`, sans clé :
+  la version de ce paquet que l'instance applique. La documentation
+  `/api/v1/docs` l'affiche aussi.
+- **Le CHANGELOG est publié par l'API**, sur `/api/v1/changelog`, sans clé.
+
 ## 0.4.0
 
 - **Le paquet est typé, et le dit.** Il embarque le marqueur `py.typed` de la
