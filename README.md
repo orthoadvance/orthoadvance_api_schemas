@@ -15,7 +15,7 @@ Python.
 ## Installation
 
 ```bash
-pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.5.0
+pip install git+https://github.com/orthoadvance/orthoadvance_api_schemas@0.6.0
 ```
 
 Le paquet ne dépend que de `pydantic`.

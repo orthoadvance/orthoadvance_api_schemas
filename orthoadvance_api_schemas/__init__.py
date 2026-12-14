@@ -34,7 +34,7 @@ from .statistics import (
     TYPE_AUTOMATIC, TYPE_CA, TYPE_RAW)
 from .version import PartnerVersion
 
-__version__ = '0.5.0'
+__version__ = '0.6.0'
 
 __all__ = [
     'ApiModel',
