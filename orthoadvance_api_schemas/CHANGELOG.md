@@ -5,33 +5,40 @@ de votre code.
 
 ## 0.6.0
 
-- **Les domaines en brouillon.** Un domaine dont la forme n'est pas arrêtée
-  est servi sous `/api/draft/...`, documenté sur `/api/draft/docs`, et ses
-  modèles vivent dans `orthoadvance_api_schemas.draft`. Ils ne sont pas
-  exportés par le paquet, et **ils ne sont pas un contrat** : ils peuvent
-  changer ou disparaître d'une version à l'autre sans ⚠️. Le cabinet voit la
-  mention « brouillon » quand il ouvre un tel domaine sur une clé.
-- **Brouillon : les impayés et leur relance**
-  (`orthoadvance_api_schemas.draft.nh`, sous `/api/draft/nh`).
-  - Domaine `nh`, en lecture :
-    - `GET /nh/debiteurs` rend `PartnerNhDebiteursList` : les payeurs qui
-      doivent de l'argent, regroupés par payeur et non par patient (un parent
-      pour deux enfants ne fait qu'une ligne). Chaque payeur vient avec ses
-      coordonnées, ses patients, son reste dû, son plus ancien retard, sa
-      dernière relance, et `payment_url`, le portail où il peut régler en
-      ligne quand le cabinet le lui permet ;
-    - `GET /nh/echeances` et `GET /nh/echeances/{uuid}` rendent les échéances
-      (`PartnerNhEcheance`) ;
-    - `GET /nh/reglements` rend les règlements reçus sur 7 jours au plus
-      (`PartnerNhReglementsList`).
-  - N'est dû que ce qui est en retard. Une échéance à venir n'est pas une
-    dette, et ce que le cabinet a choisi de ne plus relancer n'est jamais
-    rendu.
-  - Domaine `nh-write`, distinct : `POST /nh/debiteurs/{payer}/relances` et
-    `POST /nh/echeances/{uuid}/relances` (`PartnerNhRelanceAdd`) inscrivent
-    au dossier une relance que vous avez faite. `.../stop`
-    (`PartnerNhRelanceStop`) stoppe la relance. Les deux rendent
-    `PartnerNhRelanceDone`.
+- **Les domaines en travaux.** Un domaine dont la forme n'est pas arrêtée est
+  servi sous `/api/v1` comme les autres, mais il **n'est pas encore un
+  contrat** : ses routes et ses modèles peuvent changer d'une version à
+  l'autre sans ⚠️, tant qu'il figure dans la rubrique « En travaux »
+  ci-dessous. Le jour où il en sort, une entrée le dit. On le reconnaît :
+  - à « En travaux » en tête du résumé de ses routes dans `/api/v1/docs`, et
+    à `x-status: beta` dans le schéma OpenAPI ;
+  - à l'en-tête `X-OrthoADVANCE-Status: beta` sur ses réponses ;
+  - à `beta` sur son domaine dans `GET /key/view` : `PartnerKeyDomain` gagne
+    ce champ ;
+  - à la mention « en travaux » que le cabinet voit en ouvrant le domaine
+    sur la clé.
+
+### En travaux : les impayés et leur relance
+
+- Domaine `nh`, en lecture :
+  - `GET /nh/debiteurs` rend `PartnerNhDebiteursList` : les payeurs qui
+    doivent de l'argent, regroupés par payeur et non par patient (un parent
+    pour deux enfants ne fait qu'une ligne). Chaque payeur vient avec ses
+    coordonnées, ses patients, son reste dû, son plus ancien retard, sa
+    dernière relance, et `payment_url`, le portail où il peut régler en ligne
+    quand le cabinet le lui permet ;
+  - `GET /nh/echeances` et `GET /nh/echeances/{uuid}` rendent les échéances
+    (`PartnerNhEcheance`) ;
+  - `GET /nh/reglements` rend les règlements reçus sur 7 jours au plus
+    (`PartnerNhReglementsList`).
+- N'est dû que ce qui est en retard. Une échéance à venir n'est pas une
+  dette, et ce que le cabinet a choisi de ne plus relancer n'est jamais
+  rendu.
+- Domaine `nh-write`, distinct : `POST /nh/debiteurs/{payer}/relances` et
+  `POST /nh/echeances/{uuid}/relances` (`PartnerNhRelanceAdd`) inscrivent au
+  dossier une relance que vous avez faite. `.../stop`
+  (`PartnerNhRelanceStop`) stoppe la relance. Les deux rendent
+  `PartnerNhRelanceDone`.
 
 ## 0.5.0
 

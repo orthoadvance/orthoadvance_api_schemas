@@ -5,8 +5,10 @@
 
 """Notes d'honoraires : impayés, débiteurs, règlements et relances.
 
-Servi sous `/api/draft/nh`, domaines `nh` (lecture) et `nh-write`
-(inscrire une relance, stopper une relance).
+**En travaux.** Servi sous `/api/v1/nh`, domaines `nh` (lecture) et
+`nh-write` (inscrire une relance, stopper une relance). Tant que le domaine
+est en travaux, ces modèles peuvent changer d'une version à l'autre sans ⚠️ :
+voir la rubrique « En travaux » du CHANGELOG.
 """
 
 # Import from standard library
@@ -17,7 +19,7 @@ from typing import Literal, Optional
 from pydantic import Field
 
 # Import from here
-from ..base import ApiModel
+from .base import ApiModel
 
 
 class PartnerNhContact(ApiModel):

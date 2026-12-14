@@ -16,6 +16,11 @@ avant de monter, et testez votre intégration à cette occasion.
 Toutes les dates portent leur fuseau, dans les deux sens : les modèles
 refusent un `datetime` qui n'en a pas. En Python, `datetime.now()` n'en porte
 pas, `datetime.now().astimezone()` oui.
+
+Un domaine **en travaux** est servi sous `/api/v1` comme les autres, mais sa
+forme n'est pas arrêtée : il peut changer sans ⚠️ tant qu'il figure dans la
+rubrique « En travaux » du CHANGELOG. `/key/view` le marque `beta`, et ses
+réponses portent l'en-tête `X-OrthoADVANCE-Status: beta`.
 """
 
 from .base import ApiModel
@@ -24,6 +29,11 @@ from .key import PartnerKeyDomain, PartnerKeyStatistic, PartnerKeyView
 from .listings import (
     PartnerActe, PartnerActesList, PartnerPatientsListing,
     PartnerPatientsListItem, PartnerRdv, PartnerRdvsList)
+from .nh import (
+    PartnerNhContact, PartnerNhDebiteur, PartnerNhDebiteursList,
+    PartnerNhEcheance, PartnerNhEcheancesList, PartnerNhPatient,
+    PartnerNhReglement, PartnerNhReglementsList, PartnerNhRelanceAdd,
+    PartnerNhRelanceDone, PartnerNhRelanceStop)
 from .patients import (
     PartnerPatient, PartnerPatientsList, PatientLookupItem,
     PatientLookupResponse, PatientRdv, PatientRdvToTake)
@@ -48,6 +58,17 @@ __all__ = [
     'PartnerKeyDomain',
     'PartnerKeyStatistic',
     'PartnerKeyView',
+    'PartnerNhContact',
+    'PartnerNhDebiteur',
+    'PartnerNhDebiteursList',
+    'PartnerNhEcheance',
+    'PartnerNhEcheancesList',
+    'PartnerNhPatient',
+    'PartnerNhReglement',
+    'PartnerNhReglementsList',
+    'PartnerNhRelanceAdd',
+    'PartnerNhRelanceDone',
+    'PartnerNhRelanceStop',
     'PartnerPatient',
     'PartnerPatientsList',
     'PartnerPatientsListItem',

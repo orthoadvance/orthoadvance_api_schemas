@@ -28,6 +28,11 @@ class PartnerKeyDomain(ApiModel):
     open: bool = Field(
         description="Le cabinet a ouvert ce domaine à la clé. Fermé, ses "
                     "routes répondent 403.")
+    beta: bool = Field(
+        default=False,
+        description="Domaine en travaux : ses routes et ses modèles peuvent "
+                    "encore changer sans ⚠️. Ses réponses portent l'en-tête "
+                    "`X-OrthoADVANCE-Status: beta`.")
 
 
 class PartnerKeyStatistic(PartnerStatisticItem):
