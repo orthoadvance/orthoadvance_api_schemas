@@ -40,7 +40,7 @@ class PartnerPatient(ApiModel):
     praticien_name: Optional[str] = Field(
         default=None,
         description='Le praticien du patient : son `name` dans '
-                    'GET /praticiens/listing')
+                    'GET /users/praticiens/listing')
 
 
 class PartnerPatientsList(ApiModel):
@@ -62,7 +62,7 @@ class PatientRdv(ApiModel):
     praticien_name: Optional[str] = Field(
         default=None,
         description='Le praticien du rendez-vous : son `name` dans '
-                    'GET /praticiens/listing')
+                    'GET /users/praticiens/listing')
 
 
 class PatientRdvToTake(ApiModel):
@@ -74,7 +74,7 @@ class PatientRdvToTake(ApiModel):
     praticien_name: Optional[str] = Field(
         default=None,
         description='Le praticien imposé, quand il y en a un : son `name` '
-                    'dans GET /praticiens/listing')
+                    'dans GET /users/praticiens/listing')
 
 
 class PatientLookupItem(ApiModel):

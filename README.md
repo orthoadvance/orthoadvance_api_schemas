@@ -59,10 +59,10 @@ identification d'un appelant, dépôt d'un document, lecture des statistiques.
 | `PatientLookupResponse`, `PatientLookupItem` | `GET /voip/incoming-call/json` |
 | `PartnerVersion` | `GET /version` (sans clé) |
 | `PartnerKeyView` | `GET /key/view` |
-| `PartnerPatientsListing` | `GET /patients/listing` |
+| `PartnerPatientsListing` | `GET /users/patients/listing` |
 | `PartnerRdvsList`, `PartnerRdv` | `GET /rdvs/listing` |
 | `PartnerActesList`, `PartnerActe` | `GET /actes/listing` |
-| `PartnerPraticiensList`, `PartnerPraticien` | `GET /praticiens/listing` |
+| `PartnerPraticiensList`, `PartnerPraticien` | `GET /users/praticiens/listing` |
 | `PartnerDocumentUpload` (corps), `PartnerDocumentAdded` (réponse) | `POST /users/{name}/communications/document/upload` |
 | `PartnerStatisticItem` | `GET /statistics/listing` |
 | `PartnerStatistic` | `GET /statistics/automatic/{name}/view` |

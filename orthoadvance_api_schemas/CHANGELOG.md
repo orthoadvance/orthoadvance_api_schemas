@@ -5,6 +5,14 @@ de votre code.
 
 ## 0.6.0
 
+- ⚠️ **Tout ce qui concerne une personne est sous `/users`.**
+  `GET /patients/listing` devient `GET /users/patients/listing`, et
+  `GET /praticiens/listing` devient `GET /users/praticiens/listing`. Les
+  modèles ne changent pas.
+- **Une section par domaine dans `/api/v1/docs`** : `users`, `praticiens`,
+  `rdvs`, `actes`, `nh`, `statistiques`, `voip` et `key`, au lieu d'une seule
+  section `partners`. Un client généré depuis le schéma OpenAPI range ses
+  méthodes de la même façon.
 - **Les domaines en travaux.** Un domaine dont la forme n'est pas arrêtée est
   servi sous `/api/v1` comme les autres, mais il **n'est pas encore un
   contrat** : ses routes et ses modèles peuvent changer d'une version à

@@ -7,7 +7,7 @@
 
 Des identifiants et des valeurs, pas des libellés : `patient_name` se résout
 avec /users/{name}/view, `praticien_name` et `receveur_name` avec
-/praticiens/listing. La période est de 7 jours au plus : pour davantage,
+/users/praticiens/listing. La période est de 7 jours au plus : pour davantage,
 découpez en semaines.
 """
 
@@ -33,7 +33,8 @@ class PartnerRdv(ApiModel):
         default=None, description='Durée prévue, en minutes')
     praticien_name: Optional[str] = Field(
         default=None,
-        description='Le praticien : son `name` dans GET /praticiens/listing')
+        description='Le praticien : son `name` dans '
+                    'GET /users/praticiens/listing')
     ctime: Optional[datetime] = Field(
         default=None, description='Création du rendez-vous')
     mtime: Optional[datetime] = Field(
@@ -67,7 +68,7 @@ class PartnerActe(ApiModel):
     receveur_name: Optional[str] = Field(
         default=None,
         description='Le praticien receveur : son `name` dans '
-                    'GET /praticiens/listing')
+                    'GET /users/praticiens/listing')
 
 
 class PartnerActesList(ApiModel):
